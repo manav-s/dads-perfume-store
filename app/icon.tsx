@@ -16,15 +16,15 @@ export default function Icon() {
     (
       <div
         style={{
-          fontSize: 20,
-          background: '#0f172a', // Slate 900
+          fontSize: 18,
+          background: '#6f2630',
           width: '100%',
           height: '100%',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           color: 'white',
-          borderRadius: '8px',
+          borderRadius: '7px',
           fontWeight: 700,
         }}
       >

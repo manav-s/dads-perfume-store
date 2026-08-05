@@ -1,73 +1,66 @@
 import Link from "next/link"
-import { Facebook, Instagram, Phone, MapPin } from "lucide-react"
-import { Separator } from "@/components/ui/separator"
+import { Facebook, Instagram, MapPin, MessageCircle, Phone } from "lucide-react"
+import { siteConfig } from "@/lib/site"
 
 export function SiteFooter() {
   return (
-    <footer className="w-full bg-black text-white py-16">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-4">
-            <h3 className="text-2xl font-bold">Joy Perfumes</h3>
-            <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
-              Authentic designer fragrances and exceptional service for the Ridgewood community since 2005.
+    <footer className="bg-stone-950 pb-40 pt-16 text-white lg:pb-16">
+      <div className="mx-auto max-w-7xl px-4 md:px-6">
+        <div className="grid gap-12 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_1fr_0.7fr]">
+          <div>
+            <Link href="/" className="font-serif text-4xl font-semibold">Joy Perfumes</Link>
+            <p className="mt-4 max-w-sm text-sm leading-7 text-stone-400">
+              Authentic designer fragrances, thoughtful guidance, and neighborhood service in Ridgewood, Queens.
             </p>
           </div>
-          
-          <div className="space-y-4">
-            <h4 className="font-semibold text-lg">Quick Links</h4>
-            <nav className="flex flex-col gap-2 text-sm text-gray-400">
-              <Link href="#about" className="hover:text-white transition-colors">About Us</Link>
-              <Link href="#reviews" className="hover:text-white transition-colors">Customer Reviews</Link>
+
+          <div>
+            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#d7ab67]">Explore</h2>
+            <nav className="mt-5 flex flex-col gap-3 text-sm text-stone-400" aria-label="Footer navigation">
+              <Link href="#about" className="hover:text-white">Our story</Link>
+              <Link href="#collection" className="hover:text-white">Collection</Link>
+              <Link href="#reviews" className="hover:text-white">Reviews</Link>
+              <Link href="#faq" className="hover:text-white">FAQ</Link>
+              <Link href="#contact" className="hover:text-white">Visit us</Link>
             </nav>
           </div>
 
-          <div className="space-y-4">
-            <h4 className="font-semibold text-lg">Contact</h4>
-            <div className="flex flex-col gap-3 text-sm text-gray-400">
-              <a href="tel:+17184970077" className="flex items-center gap-2 hover:text-white transition-colors">
-                <Phone className="h-4 w-4" />
-                +1 718-497-0077
+          <div>
+            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#d7ab67]">Find us</h2>
+            <div className="mt-5 space-y-4 text-sm leading-6 text-stone-400">
+              <a href={siteConfig.phoneHref} className="flex gap-3 hover:text-white">
+                <Phone className="mt-0.5 size-4 shrink-0" />
+                {siteConfig.phoneDisplay}
               </a>
-              <div className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 mt-0.5 shrink-0" />
-                <span>1812 Weirfield Street<br/>Ridgewood, NY 11385</span>
-              </div>
+              <a href={siteConfig.textHref} className="flex gap-3 hover:text-white">
+                <MessageCircle className="mt-0.5 size-4 shrink-0" />
+                Text {siteConfig.textDisplay}
+              </a>
+              <a href={siteConfig.directionsUrl} target="_blank" rel="noreferrer" className="flex gap-3 hover:text-white">
+                <MapPin className="mt-0.5 size-4 shrink-0" />
+                <span>{siteConfig.address.street}<br />Ridgewood, NY 11385</span>
+              </a>
             </div>
           </div>
 
-          <div className="space-y-4">
-            <h4 className="font-semibold text-lg">Follow Us</h4>
-            <div className="flex gap-4">
-              <Link
-                href="https://www.facebook.com/joyperfumes"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-10 w-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
-              >
-                <Facebook className="w-5 h-5" />
+          <div>
+            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#d7ab67]">Follow</h2>
+            <div className="mt-5 flex gap-3">
+              <a href={siteConfig.social.facebook} target="_blank" rel="noreferrer" className="flex size-10 items-center justify-center rounded-full border border-white/15 text-stone-300 transition-colors hover:border-white/40 hover:text-white">
+                <Facebook className="size-4" />
                 <span className="sr-only">Facebook</span>
-              </Link>
-              <Link
-                href="https://instagram.com/joyperfumes"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-10 w-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors"
-              >
-                <Instagram className="w-5 h-5" />
+              </a>
+              <a href={siteConfig.social.instagram} target="_blank" rel="noreferrer" className="flex size-10 items-center justify-center rounded-full border border-white/15 text-stone-300 transition-colors hover:border-white/40 hover:text-white">
+                <Instagram className="size-4" />
                 <span className="sr-only">Instagram</span>
-              </Link>
+              </a>
             </div>
           </div>
         </div>
 
-        <Separator className="my-8 bg-white/10" />
-        
-        <div className="flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+        <div className="flex flex-col gap-3 pt-8 text-xs text-stone-500 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Joy Perfumes. All rights reserved.</p>
-          <div className="flex gap-4">
-             <span>Family Owned & Operated</span>
-          </div>
+          <p>Family owned and operated since 2005.</p>
         </div>
       </div>
     </footer>

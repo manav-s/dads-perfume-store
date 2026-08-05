@@ -1,90 +1,93 @@
-import { MapPin, Phone, Clock } from "lucide-react"
-import { Card } from "@/components/ui/card"
+import { Clock3, MapPin, MessageCircle, Navigation, Phone } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { siteConfig, storeHours } from "@/lib/site"
 
 export function ContactSection() {
-  const hours = [
-    { day: "Monday", time: "10:30 AM – 8:00 PM" },
-    { day: "Tuesday", time: "10:30 AM – 8:00 PM" },
-    { day: "Wednesday", time: "10:30 AM – 8:00 PM" },
-    { day: "Thursday", time: "10:30 AM – 8:00 PM" },
-    { day: "Friday", time: "10:30 AM – 8:00 PM" },
-    { day: "Saturday", time: "10:30 AM – 8:00 PM" },
-    { day: "Sunday", time: "11:00 AM – 6:30 PM" },
-  ]
-
   return (
-    <section id="contact" className="w-full py-24 bg-white">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-24 items-start">
-          <div className="space-y-10">
-            <div className="space-y-4">
-              <div className="inline-block rounded-lg bg-muted px-3 py-1 text-sm text-muted-foreground font-medium uppercase tracking-widest">
-                Visit Us
-              </div>
-              <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl">Stop By Today</h2>
-              <p className="text-muted-foreground text-lg">
-                We're conveniently located in Ridgewood. Come smell the collection for yourself.
-              </p>
-            </div>
-            
-            <div className="grid gap-8">
-              <div className="flex items-start gap-6">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-100 text-primary">
-                  <MapPin className="w-6 h-6" />
-                </div>
-                <div className="space-y-1">
-                  <h3 className="font-bold text-xl">Address</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    1812 Weirfield Street<br />
-                    Ridgewood, NY 11385
-                  </p>
-                </div>
-              </div>
-              
-              <div className="flex items-start gap-6">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-100 text-primary">
-                  <Phone className="w-6 h-6" />
-                </div>
-                <div className="space-y-1">
-                  <h3 className="font-bold text-xl">Phone</h3>
-                  <p className="text-muted-foreground">
-                    <a href="tel:+17184970077" className="hover:text-primary transition-colors underline decoration-muted-foreground/30 underline-offset-4">
-                      +1 718-497-0077
-                    </a>
-                  </p>
-                </div>
-              </div>
+    <section id="contact" className="bg-[#fffdf9] py-24 sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 md:px-6">
+        <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">Visit Joy Perfumes</p>
+            <h2 className="mt-4 font-serif text-5xl font-semibold leading-none tracking-tight text-stone-950 sm:text-6xl">
+              Smell the difference in person.
+            </h2>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-stone-600">
+              Stop by our Ridgewood store and let us help you compare fragrances, discover something new, or find a thoughtful gift.
+            </p>
 
-              <div className="flex items-start gap-6">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-100 text-primary">
-                  <Clock className="w-6 h-6" />
+            <div className="mt-10 space-y-6 border-y border-stone-200 py-8">
+              <div className="flex gap-4">
+                <MapPin className="mt-1 size-5 shrink-0 text-primary" />
+                <div>
+                  <h3 className="font-bold text-stone-900">Address</h3>
+                  <address className="mt-1 not-italic leading-7 text-stone-600">
+                    {siteConfig.address.street}<br />
+                    {siteConfig.address.locality}, {siteConfig.address.region} {siteConfig.address.postalCode}
+                  </address>
                 </div>
-                <div className="space-y-3 w-full">
-                  <h3 className="font-bold text-xl">Opening Hours</h3>
-                  <Card className="p-4 border-0 shadow-lg bg-slate-50">
-                    <div className="space-y-2">
-                      {hours.map((h) => (
-                        <div key={h.day} className="flex justify-between text-sm items-center border-b border-slate-200/60 last:border-0 pb-2 last:pb-0">
-                          <span className="text-slate-600 font-medium">{h.day}</span>
-                          <span className="text-slate-900 font-bold">{h.time}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </Card>
+              </div>
+              <div className="flex gap-4">
+                <Phone className="mt-1 size-5 shrink-0 text-primary" />
+                <div>
+                  <h3 className="font-bold text-stone-900">Call us</h3>
+                  <a href={siteConfig.phoneHref} className="mt-1 inline-block text-stone-600 underline decoration-stone-300 underline-offset-4 hover:text-primary">
+                    {siteConfig.phoneDisplay}
+                  </a>
+                </div>
+              </div>
+              <div className="flex gap-4">
+                <Clock3 className="mt-1 size-5 shrink-0 text-primary" />
+                <div className="w-full">
+                  <h3 className="font-bold text-stone-900">Store hours</h3>
+                  <dl className="mt-3 grid gap-2 text-sm">
+                    {storeHours.map((hours) => (
+                      <div key={hours.day} className="flex justify-between gap-4 border-b border-stone-100 pb-2 last:border-0">
+                        <dt className="font-semibold text-stone-500">{hours.shortDay}</dt>
+                        <dd className="font-semibold text-stone-800">{hours.time}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
               </div>
             </div>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button asChild size="lg" className="h-12 rounded-full px-7 font-bold">
+                <a href={siteConfig.phoneHref}>
+                  <Phone />
+                  Call the store
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="h-12 rounded-full border-stone-300 px-7 font-bold">
+                <a href={siteConfig.textHref}>
+                  <MessageCircle />
+                  Text us
+                </a>
+              </Button>
+            </div>
+            <a
+              href={siteConfig.directionsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-stone-600 underline decoration-stone-300 underline-offset-4 hover:text-primary"
+            >
+              <Navigation className="size-4" />
+              Get directions
+            </a>
           </div>
-          
-          <div className="w-full h-[600px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white relative">
-            <iframe 
-              width="100%" 
-              height="100%" 
-              style={{ border: 0, filter: "grayscale(20%) contrast(1.1)" }} 
-              loading="lazy" 
+
+          <div className="min-h-[540px] overflow-hidden rounded-[2rem] border-8 border-[#f4eee4] shadow-xl">
+            <iframe
+              title="Map showing Joy Perfumes in Ridgewood, Queens"
+              width="100%"
+              height="100%"
+              className="min-h-[540px]"
+              style={{ border: 0 }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
               src="https://maps.google.com/maps?q=1812+Weirfield+Street+Ridgewood+NY+11385&t=&z=15&ie=UTF8&iwloc=&output=embed"
-            ></iframe>
-            <div className="absolute inset-0 pointer-events-none ring-1 ring-inset ring-black/10 rounded-3xl" />
+            />
           </div>
         </div>
       </div>

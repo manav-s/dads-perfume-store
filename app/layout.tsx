@@ -1,20 +1,66 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Joy Perfumes",
-  description: "Authentic designer fragrances at exceptional prices in Ridgewood, NY.",
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: "Joy Perfumes | Authentic Fragrances in Ridgewood, Queens",
+    template: "%s | Joy Perfumes",
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  category: "Shopping",
+  keywords: [
+    "perfume store Ridgewood",
+    "designer fragrances Queens",
+    "authentic perfume NYC",
+    "cologne store Ridgewood",
+    "discount designer perfume Queens",
+    "Joy Perfumes",
+  ],
+  authors: [{ name: siteConfig.name }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: siteConfig.name,
+    title: "Joy Perfumes | Authentic Fragrances in Ridgewood, Queens",
+    description: siteConfig.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Joy Perfumes | Ridgewood's Fragrance Store",
+    description: siteConfig.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default function RootLayout({
@@ -25,7 +71,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${manrope.variable} ${cormorant.variable} antialiased`}
       >
         {children}
       </body>
