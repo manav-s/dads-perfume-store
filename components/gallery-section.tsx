@@ -24,7 +24,7 @@ const cards = [
     title: "Women's perfume",
     detail: "Dior, Lancôme, Gucci, Prada",
     src: "/images/storefront.jpg",
-    alt: "The Joy Perfumes & Style storefront on Weirfield Street, with windows full of perfume",
+    alt: "The Joy Perfumes storefront on Weirfield Street, with windows full of perfume",
   },
 ]
 

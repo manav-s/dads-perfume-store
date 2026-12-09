@@ -17,7 +17,6 @@ export const storeJsonLd = {
       "@type": ["Store", "LocalBusiness"],
       "@id": storeId,
       name: siteConfig.name,
-      alternateName: "Joy Perfumes & Style",
       url: siteConfig.url,
       logo: `${siteConfig.url}/logo.png`,
       image: [

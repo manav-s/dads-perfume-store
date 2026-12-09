@@ -27,7 +27,7 @@ export function SiteHeader() {
         </a>
       </div>
       <nav className="border-t border-line xl:hidden" aria-label="Shop by category">
-        <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto whitespace-nowrap px-5 py-2.5 text-[11px] uppercase tracking-[0.14em] text-mute [scrollbar-width:none]">
+        <div className="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-5 gap-y-1.5 whitespace-nowrap px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] text-mute [scrollbar-width:none]">
           {navLinks.map((link) => (
             <Link key={link.href} href={link.href} className="hover:text-paper">
               {link.label}

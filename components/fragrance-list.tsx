@@ -9,7 +9,7 @@ export function FragranceList({ items }: { items: Fragrance[] }) {
   return (
     <ul className="grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((f) => (
-        <li key={fragranceId(f)} id={fragranceId(f)} className="scroll-mt-32 border-b border-line py-6">
+        <li key={fragranceId(f)} id={fragranceId(f)} className="border-b border-line py-6">
           <p className="text-xs uppercase tracking-[0.16em] text-gold">{f.brand}</p>
           <h3 className="mt-1 font-serif text-2xl leading-tight text-paper">{f.name}</h3>
           <p className="mt-2 text-sm leading-6 text-mute">{f.scent}</p>

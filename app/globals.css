@@ -129,14 +129,16 @@
   }
   html {
     scroll-behavior: smooth;
+    /* Anchor links land below the sticky header (two-row menu on phones). */
+    scroll-padding-top: 10rem;
+    @media (width >= 80rem) {
+      scroll-padding-top: 7rem;
+    }
   }
   body {
     @apply bg-background text-foreground;
   }
   ::selection {
     @apply bg-primary text-primary-foreground;
-  }
-  section[id] {
-    scroll-margin-top: 6rem;
   }
 }

@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:grid-cols-2 md:px-10 lg:grid-cols-4">
         <div>
           <p className="font-serif text-2xl text-paper">Joy Perfumes</p>
-          <p className="mt-3">Joy Perfumes &amp; Style. A family-owned perfume store in Ridgewood, Queens since {siteConfig.foundingYear}.</p>
+          <p className="mt-3">A family-owned perfume store in Ridgewood, Queens since {siteConfig.foundingYear}.</p>
         </div>
 
         <div>
@@ -52,7 +52,7 @@ export function SiteFooter() {
           </p>
         </div>
       </div>
-      <p className="mx-auto mt-12 max-w-7xl px-5 text-xs md:px-10">© {new Date().getFullYear()} Joy Perfumes &amp; Style</p>
+      <p className="mx-auto mt-12 max-w-7xl px-5 text-xs md:px-10">© {new Date().getFullYear()} Joy Perfumes</p>
     </footer>
   )
 }

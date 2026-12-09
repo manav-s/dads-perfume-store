@@ -77,7 +77,7 @@ export const categories: Category[] = [
       "Authentic designer perfume at prices below the department store, from a family-owned shop on Weirfield Street that's been here since 2005.",
     image: {
       src: "/images/storefront.jpg",
-      alt: "Joy Perfumes & Style storefront on Weirfield Street in Ridgewood, Queens, with windows full of designer perfumes",
+      alt: "Joy Perfumes storefront on Weirfield Street in Ridgewood, Queens, with windows full of designer perfumes",
       caption: "The store at 18-12 Weirfield St",
     },
     sections: [

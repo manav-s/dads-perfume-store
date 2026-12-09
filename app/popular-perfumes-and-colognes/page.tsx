@@ -65,7 +65,7 @@ export default function PopularPage() {
       </section>
 
       {fragranceGroups.map((g) => (
-        <section key={g.group} id={g.group} className="scroll-mt-28 border-t border-line py-16 lg:py-20">
+        <section key={g.group} id={g.group} className="border-t border-line py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-5 md:px-10">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>

@@ -38,6 +38,7 @@ export function ReviewsCarousel({ reviews, interval = 6000 }: { reviews: Review[
 
   return (
     <div
+      className="min-w-0"
       role="region"
       aria-roledescription="carousel"
       aria-label="Customer reviews"

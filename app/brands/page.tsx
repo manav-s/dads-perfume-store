@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     url: "/brands",
     title: `${title} | Joy Perfumes`,
     description,
-    images: [{ url: "/images/storefront.jpg", alt: "Joy Perfumes & Style storefront in Ridgewood, Queens" }],
+    images: [{ url: "/images/storefront.jpg", alt: "Joy Perfumes storefront in Ridgewood, Queens" }],
   },
 }
 
@@ -49,7 +49,7 @@ export default function BrandsPage() {
             {brands.map((brand) => {
               const inCategories = categories.filter((c) => c.brands.includes(brand.slug))
               return (
-                <li key={brand.slug} id={brand.slug} className="scroll-mt-32 border-b border-line py-7">
+                <li key={brand.slug} id={brand.slug} className="border-b border-line py-7">
                   <h2 className="font-serif text-3xl text-paper">{brand.name}</h2>
                   <p className="mt-2 leading-7 text-mute">{brand.note}</p>
                   <p className="mt-3 flex flex-wrap gap-x-4 text-xs uppercase tracking-[0.14em]">
