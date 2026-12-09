@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { MessageCircle, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { siteConfig } from "@/lib/site"
+import { navLinks, siteConfig } from "@/lib/site"
 
 export function SiteHeader() {
   return (
@@ -19,15 +19,17 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm font-semibold text-stone-700 lg:flex" aria-label="Main navigation">
-          <Link href="#about" className="transition-colors hover:text-primary">Our Story</Link>
-          <Link href="#collection" className="transition-colors hover:text-primary">Collection</Link>
-          <Link href="#reviews" className="transition-colors hover:text-primary">Reviews</Link>
-          <Link href="#contact" className="transition-colors hover:text-primary">Visit</Link>
+        <nav className="hidden items-center gap-6 text-sm font-semibold text-stone-700 xl:flex" aria-label="Main navigation">
+          {navLinks.map((link) => (
+            <Link key={link.href} href={link.href} className="transition-colors hover:text-primary">
+              {link.label}
+            </Link>
+          ))}
+          <Link href="/#contact" className="transition-colors hover:text-primary">Visit</Link>
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button asChild variant="ghost" className="hidden rounded-full text-stone-700 md:inline-flex">
+          <Button asChild variant="ghost" className="hidden rounded-full text-stone-700 md:inline-flex xl:hidden 2xl:inline-flex">
             <a href={siteConfig.textHref}>
               <MessageCircle />
               Text us
@@ -42,6 +44,16 @@ export function SiteHeader() {
           </Button>
         </div>
       </div>
+      <nav className="border-t border-stone-200/80 xl:hidden" aria-label="Shop by category">
+        <div className="mx-auto flex max-w-7xl gap-5 overflow-x-auto whitespace-nowrap px-4 py-2.5 text-xs font-bold text-stone-700 [scrollbar-width:none]">
+          {navLinks.map((link) => (
+            <Link key={link.href} href={link.href} className="hover:text-primary">
+              {link.label}
+            </Link>
+          ))}
+          <Link href="/#contact" className="hover:text-primary">Visit</Link>
+        </div>
+      </nav>
     </header>
   )
 }

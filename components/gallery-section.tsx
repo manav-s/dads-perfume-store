@@ -1,19 +1,22 @@
 import Image from "next/image"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+import { categories } from "@/lib/categories"
 
 const images = [
   {
     src: "/images/gallery2.jpg",
-    alt: "Designer men's fragrances including Yves Saint Laurent, Valentino, and Armani at Joy Perfumes",
+    alt: "Lattafa Yara, Fakhar and Hayaati Gold Elixir Arabic perfumes on the counter at Joy Perfumes in Ridgewood",
     className: "md:col-span-7 md:row-span-2",
   },
   {
     src: "/images/gallery1.jpg",
-    alt: "Lattafa perfume gift boxes displayed inside Joy Perfumes",
+    alt: "Designer colognes from Yves Saint Laurent, Valentino and Armani at Joy Perfumes in Ridgewood",
     className: "md:col-span-5",
   },
   {
     src: "/images/gallery6.jpg",
-    alt: "A selection of boxed designer fragrances on display at Joy Perfumes",
+    alt: "Joy Perfumes & Style holiday deals flyer: stop by in store at Weirfield Street, corner of Myrtle Avenue",
     className: "md:col-span-5",
   },
 ]
@@ -46,6 +49,20 @@ export function GallerySection() {
               />
               <div className="absolute inset-0 ring-1 ring-inset ring-white/10" />
             </figure>
+          ))}
+        </div>
+
+        <h3 className="mt-14 text-xs font-bold uppercase tracking-[0.22em] text-[#d7ab67]">Shop by category</h3>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {categories.map((category) => (
+            <Link
+              key={category.slug}
+              href={`/${category.slug}`}
+              className="group flex items-center justify-between rounded-2xl border border-white/15 px-5 py-5 font-serif text-2xl font-semibold transition-colors hover:border-[#d7ab67] hover:text-[#d7ab67]"
+            >
+              {category.label}
+              <ArrowRight className="size-5 transition-transform group-hover:translate-x-0.5" />
+            </Link>
           ))}
         </div>
       </div>

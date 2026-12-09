@@ -1,6 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { siteConfig } from "@/lib/site";
+import { JsonLd, storeJsonLd } from "@/lib/schema";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { MobileCallBar } from "@/components/mobile-call-bar";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -25,12 +29,17 @@ export const metadata: Metadata = {
   category: "Shopping",
   keywords: [
     "perfume store Ridgewood",
-    "designer fragrances Queens",
-    "authentic perfume NYC",
+    "perfume store Queens",
     "cologne store Ridgewood",
-    "discount designer perfume Queens",
+    "designer fragrances Queens",
+    "Lattafa perfume Queens",
+    "perfume gift sets Queens",
     "Joy Perfumes",
   ],
+  formatDetection: { telephone: true, address: true },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+  },
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
@@ -63,6 +72,10 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#6f2630",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -73,7 +86,19 @@ export default function RootLayout({
       <body
         className={`${manrope.variable} ${cormorant.variable} antialiased`}
       >
-        {children}
+        <JsonLd data={storeJsonLd} />
+        <a
+          href="#main-content"
+          className="sr-only z-[100] rounded bg-white px-4 py-2 text-primary focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main-content" className="min-h-screen overflow-hidden bg-background">
+          {children}
+        </main>
+        <SiteFooter />
+        <MobileCallBar />
       </body>
     </html>
   );

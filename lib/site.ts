@@ -18,6 +18,8 @@ export const siteConfig = {
     latitude: 40.6994313,
     longitude: -73.9035113,
   },
+  foundingYear: "2005",
+  lastUpdated: "2026-12-08",
   priceRange: "$$",
   paymentAccepted: ["Cash", "Credit Card", "Debit Card"],
   neighborhoods: [
@@ -46,4 +48,31 @@ export const storeHours = [
   { day: "Friday", shortDay: "Fri", time: "10:30 AM – 8:00 PM" },
   { day: "Saturday", shortDay: "Sat", time: "10:30 AM – 8:00 PM" },
   { day: "Sunday", shortDay: "Sun", time: "11:00 AM – 6:30 PM" },
+] as const
+
+export const brands = [
+  { name: "Giorgio Armani", slug: "armani", note: "Italian designer fragrances for men and women." },
+  { name: "Dior", slug: "dior", note: "Classic French perfumes and colognes." },
+  { name: "Gucci", slug: "gucci", note: "Modern Italian fragrances for him and her." },
+  { name: "Versace", slug: "versace", note: "Bold, fresh scents that are easy to wear every day." },
+  { name: "Yves Saint Laurent", slug: "ysl", note: "YSL fragrances for men and women." },
+  { name: "Prada", slug: "prada", note: "Clean, polished Italian fragrances." },
+  { name: "Valentino", slug: "valentino", note: "Rich, elegant scents from the Roman fashion house." },
+  { name: "Dolce & Gabbana", slug: "dolce-gabbana", note: "Mediterranean-inspired perfumes and colognes." },
+  { name: "Givenchy", slug: "givenchy", note: "French fragrances for every occasion." },
+  { name: "Lancôme", slug: "lancome", note: "Beloved French perfumes for women." },
+  { name: "Paco Rabanne", slug: "paco-rabanne", note: "Popular designer fragrances for men and women." },
+  { name: "Ralph Lauren", slug: "ralph-lauren", note: "American classics for men and women." },
+  { name: "Calvin Klein", slug: "calvin-klein", note: "Fresh, affordable everyday scents." },
+  { name: "Marc Jacobs", slug: "marc-jacobs", note: "Playful, feminine perfumes." },
+  { name: "Coach", slug: "coach", note: "Easygoing fragrances that make great gifts." },
+  { name: "Lattafa", slug: "lattafa", note: "Arabic perfumes with rich oud, amber and vanilla notes." },
+] as const
+
+export const navLinks = [
+  { href: "/mens-cologne", label: "Men's Cologne" },
+  { href: "/womens-perfume", label: "Women's Perfume" },
+  { href: "/perfume-gift-sets", label: "Gift Sets" },
+  { href: "/lattafa-arabic-perfume", label: "Lattafa & Oud" },
+  { href: "/brands", label: "Brands" },
 ] as const

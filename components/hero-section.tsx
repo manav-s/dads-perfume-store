@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import { ArrowRight, BadgeCheck, MapPin, MessageCircle, Phone, Sparkles, Star } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { GoogleReviewsMark } from "@/components/google-reviews-mark"
@@ -12,15 +13,15 @@ export function HeroSection() {
         <div className="max-w-3xl">
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-primary shadow-sm">
             <Sparkles className="size-4" />
-            Ridgewood&apos;s neighborhood fragrance destination
+            Perfume &amp; cologne store · Ridgewood, Queens
           </div>
 
           <h1 className="max-w-4xl font-serif text-5xl font-semibold leading-[0.95] tracking-[-0.035em] text-stone-950 sm:text-6xl md:text-7xl lg:text-[5.4rem]">
-            Authentic designer perfumes, without the department store markup.
+            Designer perfume in Ridgewood, without the department store markup.
           </h1>
 
           <p className="mt-7 max-w-2xl text-lg leading-8 text-stone-600 md:text-xl">
-            Discover women&apos;s perfume, men&apos;s cologne, gift sets, and hard-to-find favorites with personal service from a family-owned Ridgewood shop.
+            Discover authentic <Link href="/womens-perfume" className="underline decoration-stone-300 underline-offset-4 hover:text-primary">women&apos;s perfume</Link>, <Link href="/mens-cologne" className="underline decoration-stone-300 underline-offset-4 hover:text-primary">men&apos;s cologne</Link>, <Link href="/perfume-gift-sets" className="underline decoration-stone-300 underline-offset-4 hover:text-primary">gift sets</Link>, and <Link href="/lattafa-arabic-perfume" className="underline decoration-stone-300 underline-offset-4 hover:text-primary">Lattafa &amp; Arabic perfumes</Link> with personal service from a family-owned shop in Ridgewood, Queens.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">

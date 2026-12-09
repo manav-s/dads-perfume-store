@@ -1,12 +1,12 @@
 import Link from "next/link"
 import { Facebook, Instagram, MapPin, MessageCircle, Phone } from "lucide-react"
-import { siteConfig } from "@/lib/site"
+import { navLinks, siteConfig, storeHours } from "@/lib/site"
 
 export function SiteFooter() {
   return (
     <footer className="bg-stone-950 pb-40 pt-16 text-white lg:pb-16">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
-        <div className="grid gap-12 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_1fr_0.7fr]">
+        <div className="grid gap-12 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_0.7fr_1fr_0.6fr]">
           <div>
             <Link href="/" className="font-serif text-4xl font-semibold">Joy Perfumes</Link>
             <p className="mt-4 max-w-sm text-sm leading-7 text-stone-400">
@@ -15,13 +15,22 @@ export function SiteFooter() {
           </div>
 
           <div>
+            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#d7ab67]">Shop</h2>
+            <nav className="mt-5 flex flex-col gap-3 text-sm text-stone-400" aria-label="Shop by category">
+              {navLinks.map((link) => (
+                <Link key={link.href} href={link.href} className="hover:text-white">{link.label}</Link>
+              ))}
+            </nav>
+          </div>
+
+          <div>
             <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#d7ab67]">Explore</h2>
             <nav className="mt-5 flex flex-col gap-3 text-sm text-stone-400" aria-label="Footer navigation">
-              <Link href="#about" className="hover:text-white">Our story</Link>
-              <Link href="#collection" className="hover:text-white">Collection</Link>
-              <Link href="#reviews" className="hover:text-white">Reviews</Link>
-              <Link href="#faq" className="hover:text-white">FAQ</Link>
-              <Link href="#contact" className="hover:text-white">Visit us</Link>
+              <Link href="/#about" className="hover:text-white">Our story</Link>
+              <Link href="/#collection" className="hover:text-white">Collection</Link>
+              <Link href="/#reviews" className="hover:text-white">Reviews</Link>
+              <Link href="/#faq" className="hover:text-white">FAQ</Link>
+              <Link href="/#contact" className="hover:text-white">Visit us</Link>
             </nav>
           </div>
 
@@ -40,6 +49,9 @@ export function SiteFooter() {
                 <MapPin className="mt-0.5 size-4 shrink-0" />
                 <span>{siteConfig.address.street}<br />Ridgewood, NY 11385</span>
               </a>
+              <p className="pl-7 text-xs leading-5">
+                Mon–Sat {storeHours[0].time}<br />Sun {storeHours[6].time}
+              </p>
             </div>
           </div>
 

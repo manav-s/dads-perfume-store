@@ -1,19 +1,21 @@
+import Link from "next/link"
 import { Gift, Search, ShieldCheck } from "lucide-react"
 
 const brands = [
-  "Armani",
-  "Gucci",
-  "Dior",
-  "Versace",
-  "Prada",
-  "Valentino",
-  "YSL",
-  "Givenchy",
-  "Lancôme",
-  "Coach",
-  "Ralph Lauren",
-  "Dolce & Gabbana",
-]
+  ["Armani", "armani"],
+  ["Gucci", "gucci"],
+  ["Dior", "dior"],
+  ["Versace", "versace"],
+  ["Prada", "prada"],
+  ["Valentino", "valentino"],
+  ["YSL", "ysl"],
+  ["Givenchy", "givenchy"],
+  ["Lancôme", "lancome"],
+  ["Coach", "coach"],
+  ["Ralph Lauren", "ralph-lauren"],
+  ["Dolce & Gabbana", "dolce-gabbana"],
+  ["Lattafa", "lattafa"],
+] as const
 
 const services = [
   {
@@ -65,14 +67,14 @@ export function AboutSection() {
         </div>
 
         <div className="mt-14 border-y border-stone-200 py-8">
-          <p className="mb-5 text-center text-[11px] font-bold uppercase tracking-[0.22em] text-stone-500">
-            Shop beloved designer brands
-          </p>
+          <h2 className="mb-5 text-center text-[11px] font-bold uppercase tracking-[0.22em] text-stone-500">
+            <Link href="/brands" className="hover:text-primary">Shop beloved designer brands</Link>
+          </h2>
           <div className="flex flex-wrap justify-center gap-x-7 gap-y-3">
-            {brands.map((brand) => (
-              <span key={brand} className="font-serif text-xl font-semibold text-stone-700 sm:text-2xl">
+            {brands.map(([brand, slug]) => (
+              <Link key={slug} href={`/brands#${slug}`} className="font-serif text-xl font-semibold text-stone-700 transition-colors hover:text-primary sm:text-2xl">
                 {brand}
-              </span>
+              </Link>
             ))}
           </div>
         </div>

@@ -25,6 +25,7 @@ export function ContactSection() {
                     {siteConfig.address.street}<br />
                     {siteConfig.address.locality}, {siteConfig.address.region} {siteConfig.address.postalCode}
                   </address>
+                  <p className="mt-1 text-sm text-stone-500">At the corner of Myrtle Avenue</p>
                 </div>
               </div>
               <div className="flex gap-4">
