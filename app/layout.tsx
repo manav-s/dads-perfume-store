@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
+import { Bodoni_Moda, Jost } from "next/font/google";
 import { siteConfig } from "@/lib/site";
 import { JsonLd, storeJsonLd } from "@/lib/schema";
 import { SiteHeader } from "@/components/site-header";
@@ -7,9 +7,16 @@ import { SiteFooter } from "@/components/site-footer";
 import { MobileCallBar } from "@/components/mobile-call-bar";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const jost = Jost({
+  variable: "--font-jost",
   subsets: ["latin"],
+  weight: ["300", "400", "500"],
+});
+
+const bodoni = Bodoni_Moda({
+  variable: "--font-bodoni",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -67,7 +74,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#a3162a",
+  themeColor: "#0d0c0b",
 };
 
 export default function RootLayout({
@@ -78,7 +85,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${manrope.variable} antialiased`}
+        className={`${jost.variable} ${bodoni.variable} font-sans font-light antialiased`}
       >
         <JsonLd data={storeJsonLd} />
         <a
@@ -88,7 +95,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main-content" className="min-h-screen overflow-hidden bg-background">
+        <main id="main-content" className="min-h-screen overflow-hidden">
           {children}
         </main>
         <SiteFooter />

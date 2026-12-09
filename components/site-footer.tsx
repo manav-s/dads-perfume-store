@@ -3,38 +3,32 @@ import { navLinks, siteConfig, storeHours } from "@/lib/site"
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-stone-200 bg-stone-50 pb-32 pt-12 text-sm text-stone-600 lg:pb-12">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:grid-cols-2 md:px-6 lg:grid-cols-4">
+    <footer className="border-t border-line pb-32 pt-16 text-sm leading-7 text-mute lg:pb-16">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:grid-cols-2 md:px-10 lg:grid-cols-4">
         <div>
-          <p className="text-base font-extrabold text-stone-950">Joy Perfumes</p>
-          <p className="mt-2 leading-6">
-            Family-owned perfume store in Ridgewood, Queens since {siteConfig.foundingYear}.
-          </p>
+          <p className="font-serif text-2xl text-paper">Joy Perfumes</p>
+          <p className="mt-3">Joy Perfumes &amp; Style. A family-owned perfume store in Ridgewood, Queens since {siteConfig.foundingYear}.</p>
         </div>
 
         <div>
-          <h2 className="font-semibold text-stone-950">Shop</h2>
-          <ul className="mt-3 space-y-2">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-gold">Shop</h2>
+          <ul className="mt-4">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="hover:text-primary">{link.label}</Link>
+                <Link href={link.href} className="hover:text-paper">{link.label}</Link>
               </li>
             ))}
           </ul>
         </div>
 
         <div>
-          <h2 className="font-semibold text-stone-950">Visit</h2>
-          <address className="mt-3 not-italic leading-6">
+          <h2 className="text-xs uppercase tracking-[0.2em] text-gold">Visit</h2>
+          <address className="mt-4 not-italic">
             {siteConfig.address.street}
             <br />
             {siteConfig.address.locality}, {siteConfig.address.region} {siteConfig.address.postalCode}
-            <br />
-            <a href={siteConfig.directionsUrl} target="_blank" rel="noreferrer" className="text-primary hover:underline">
-              Directions
-            </a>
           </address>
-          <p className="mt-3 leading-6">
+          <p className="mt-2">
             Mon–Sat {storeHours[0].time}
             <br />
             Sun {storeHours[6].time}
@@ -42,25 +36,19 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="font-semibold text-stone-950">Contact</h2>
-          <ul className="mt-3 space-y-2">
-            <li>
-              Call <a href={siteConfig.phoneHref} className="text-stone-950 hover:text-primary">{siteConfig.phoneDisplay}</a>
-            </li>
-            <li>
-              Text <a href={siteConfig.textHref} className="text-stone-950 hover:text-primary">{siteConfig.textDisplay}</a>
-            </li>
-            <li>
-              <a href={siteConfig.social.instagram} target="_blank" rel="noreferrer" className="hover:text-primary">Instagram</a>
-              {" · "}
-              <a href={siteConfig.social.facebook} target="_blank" rel="noreferrer" className="hover:text-primary">Facebook</a>
-            </li>
-          </ul>
+          <h2 className="text-xs uppercase tracking-[0.2em] text-gold">Contact</h2>
+          <p className="mt-4">
+            Call <a href={siteConfig.phoneHref} className="text-paper hover:text-gold">{siteConfig.phoneDisplay}</a>
+            <br />
+            Text <a href={siteConfig.textHref} className="text-paper hover:text-gold">{siteConfig.textDisplay}</a>
+            <br />
+            <a href={siteConfig.social.instagram} target="_blank" rel="noreferrer" className="hover:text-paper">Instagram</a>
+            {" · "}
+            <a href={siteConfig.social.facebook} target="_blank" rel="noreferrer" className="hover:text-paper">Facebook</a>
+          </p>
         </div>
       </div>
-      <p className="mx-auto mt-10 max-w-6xl px-4 text-xs text-stone-500 md:px-6">
-        © {new Date().getFullYear()} Joy Perfumes &amp; Style
-      </p>
+      <p className="mx-auto mt-12 max-w-7xl px-5 text-xs md:px-10">© {new Date().getFullYear()} Joy Perfumes &amp; Style</p>
     </footer>
   )
 }

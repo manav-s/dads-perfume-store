@@ -1,45 +1,48 @@
 import { siteConfig, storeHours } from "@/lib/site"
+import { btnGhost, btnGold, h2Class } from "@/lib/ui"
 
 export function ContactSection() {
   return (
-    <section id="visit" className="py-14 lg:py-20">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 md:px-6 lg:grid-cols-[0.8fr_1.2fr]">
+    <section id="visit" className="border-t border-line py-20 lg:py-28">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-stone-950 sm:text-4xl">Hours &amp; location</h2>
+          <h2 className={h2Class}>Visit the store</h2>
 
-          <address className="mt-6 not-italic leading-7 text-stone-800">
-            {siteConfig.address.street} ({siteConfig.crossStreet})
+          <address className="mt-8 not-italic leading-8 text-mute">
+            <span className="text-paper">{siteConfig.address.street}</span> {siteConfig.crossStreet}
             <br />
             {siteConfig.address.locality}, {siteConfig.address.region} {siteConfig.address.postalCode}
           </address>
-          <a href={siteConfig.directionsUrl} target="_blank" rel="noreferrer" className="mt-1 inline-block text-sm font-semibold text-primary hover:underline">
-            Get directions →
-          </a>
 
-          <table className="mt-6 w-full max-w-sm text-sm">
+          <table className="mt-8 w-full max-w-sm text-sm">
             <tbody>
               {storeHours.map((hours) => (
-                <tr key={hours.day} className="border-b border-stone-200 last:border-0">
-                  <th scope="row" className="py-2 text-left font-medium text-stone-600">{hours.day}</th>
-                  <td className="py-2 text-right text-stone-950">{hours.time}</td>
+                <tr key={hours.day} className="border-b border-line last:border-0">
+                  <th scope="row" className="py-2.5 text-left font-light text-mute">{hours.day}</th>
+                  <td className="py-2.5 text-right text-paper">{hours.time}</td>
                 </tr>
               ))}
             </tbody>
           </table>
 
-          <p className="mt-6 leading-7 text-stone-800">
-            Call <a href={siteConfig.phoneHref} className="font-semibold text-primary hover:underline">{siteConfig.phoneDisplay}</a>
+          <p className="mt-8 leading-8 text-mute">
+            Call <a href={siteConfig.phoneHref} className="text-paper hover:text-gold">{siteConfig.phoneDisplay}</a>
             <br />
-            Text <a href={siteConfig.textHref} className="font-semibold text-primary hover:underline">{siteConfig.textDisplay}</a>
+            Text <a href={siteConfig.textHref} className="text-paper hover:text-gold">{siteConfig.textDisplay}</a> to check if a bottle is in stock
           </p>
+
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a href={siteConfig.phoneHref} className={btnGold}>Call the store</a>
+            <a href={siteConfig.directionsUrl} target="_blank" rel="noreferrer" className={btnGhost}>Directions</a>
+          </div>
         </div>
 
-        <div className="min-h-[420px] overflow-hidden rounded-md border border-stone-200">
+        <div className="min-h-[420px] overflow-hidden border border-line">
           <iframe
             title="Map showing Joy Perfumes in Ridgewood, Queens"
             width="100%"
             height="100%"
-            className="min-h-[420px]"
+            className="min-h-[420px] [filter:grayscale(1)_invert(0.92)_contrast(0.9)]"
             style={{ border: 0 }}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

@@ -29,33 +29,32 @@ export default function BrandsPage() {
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <JsonLd data={webPageJsonLd({ path: "/brands", name: title, description })} />
 
-      <section className="border-b border-stone-200">
-        <div className="mx-auto max-w-6xl px-4 py-10 md:px-6 lg:py-14">
-          <Breadcrumbs items={crumbs} />
-          <h1 className="mt-6 max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight text-stone-950 sm:text-5xl">
-            Perfume brands at Joy Perfumes
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-stone-700">
-            Authentic perfume and cologne from these brands and more, at prices below the department store. What&apos;s on the shelf changes, so call or text to check on a specific bottle.
-          </p>
-          <div className="mt-8">
-            <ContactButtons />
-          </div>
+      <section className="mx-auto max-w-7xl px-5 py-16 md:px-10 lg:py-24">
+        <Breadcrumbs items={crumbs} />
+        <h1 className="mt-8 max-w-4xl font-serif text-5xl leading-[1] text-paper sm:text-6xl xl:text-7xl">
+          Perfume brands at Joy Perfumes
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-8 text-mute">
+          Authentic perfume and cologne from these houses and more, priced below the department store. What&apos;s on the
+          shelf changes, so call or text to check on a specific bottle.
+        </p>
+        <div className="mt-10">
+          <ContactButtons />
         </div>
       </section>
 
-      <section className="py-12 lg:py-16">
-        <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="border-t border-line py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl px-5 md:px-10">
+          <ul className="grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
             {brands.map((brand) => {
               const inCategories = categories.filter((c) => c.brands.includes(brand.slug))
               return (
-                <li key={brand.slug} id={brand.slug} className="scroll-mt-32 border-b border-stone-200 py-5">
-                  <h2 className="text-lg font-bold text-stone-950">{brand.name}</h2>
-                  <p className="mt-1 text-sm leading-6 text-stone-600">{brand.note}</p>
-                  <p className="mt-2 flex flex-wrap gap-x-3 text-sm">
+                <li key={brand.slug} id={brand.slug} className="scroll-mt-32 border-b border-line py-7">
+                  <h2 className="font-serif text-3xl text-paper">{brand.name}</h2>
+                  <p className="mt-2 leading-7 text-mute">{brand.note}</p>
+                  <p className="mt-3 flex flex-wrap gap-x-4 text-xs uppercase tracking-[0.14em]">
                     {inCategories.map((c) => (
-                      <Link key={c.slug} href={`/${c.slug}`} className="text-primary hover:underline">
+                      <Link key={c.slug} href={`/${c.slug}`} className="text-gold hover:text-paper">
                         {c.label}
                       </Link>
                     ))}
@@ -65,8 +64,8 @@ export default function BrandsPage() {
             })}
           </ul>
 
-          <p className="mt-10 max-w-2xl leading-7 text-stone-700">
-            <span className="font-semibold text-stone-950">Don&apos;t see your brand? </span>
+          <p className="mt-14 max-w-2xl leading-8 text-mute">
+            <span className="text-paper">Don&apos;t see your brand? </span>
             We carry more than we can list here. If what you want isn&apos;t on the shelf, we can usually order it.
           </p>
         </div>

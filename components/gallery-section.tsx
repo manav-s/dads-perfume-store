@@ -1,79 +1,82 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
-import { categories } from "@/lib/categories"
 import { brands, siteConfig } from "@/lib/site"
+import { h2Class } from "@/lib/ui"
 
-const photos = [
+const cards = [
   {
+    href: "/mens-cologne",
+    title: "Men's cologne",
+    detail: "YSL, Armani, Valentino, Dior",
     src: "/images/gallery1.jpg",
-    alt: "Yves Saint Laurent Y, YSL MYSLF, Valentino and Armani colognes at Joy Perfumes in Ridgewood",
-    caption: "Designer cologne: YSL, Valentino, Armani",
+    alt: "Designer colognes from Yves Saint Laurent, Valentino and Armani at Joy Perfumes in Ridgewood",
   },
   {
+    href: "/lattafa-arabic-perfume",
+    title: "Lattafa & oud",
+    detail: "Yara, Fakhar, Hayaati",
     src: "/images/gallery2.jpg",
-    alt: "Lattafa Yara, Fakhar and Hayaati Gold Elixir perfumes on the counter at Joy Perfumes in Ridgewood",
-    caption: "Lattafa: Yara, Fakhar, Hayaati",
+    alt: "Lattafa Yara, Fakhar and Hayaati Gold Elixir Arabic perfumes on the counter at Joy Perfumes in Ridgewood",
+  },
+  {
+    href: "/womens-perfume",
+    title: "Women's perfume",
+    detail: "Dior, Lancôme, Gucci, Prada",
+    src: "/images/storefront.jpg",
+    alt: "The Joy Perfumes & Style storefront on Weirfield Street, with windows full of perfume",
   },
 ]
 
 export function GallerySection() {
   return (
-    <section id="shop" className="border-b border-stone-200 py-14 lg:py-20">
-      <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <h2 className="text-3xl font-extrabold tracking-tight text-stone-950 sm:text-4xl">What we carry</h2>
+    <section id="shop" className="border-t border-line py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-5 md:px-10">
+        <h2 className={h2Class}>What&apos;s on the shelves</h2>
 
-        <div className="mt-8 grid items-center gap-10 lg:grid-cols-2">
-          <div className="grid grid-cols-2 gap-3">
-            {photos.map((photo) => (
-              <figure key={photo.src}>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-stone-100">
-                  <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover" />
-                </div>
-                <figcaption className="mt-2 text-xs text-stone-500">{photo.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-
-          <div>
-            <ul className="divide-y divide-stone-200 border-y border-stone-200">
-              {categories.map((category) => (
-                <li key={category.slug}>
-                  <Link href={`/${category.slug}`} className="group flex items-center justify-between gap-4 py-4">
-                    <span>
-                      <span className="block font-semibold text-stone-950 group-hover:text-primary">{category.label}</span>
-                      <span className="mt-0.5 block text-sm text-stone-600">{category.summary}</span>
-                    </span>
-                    <ArrowRight className="size-4 shrink-0 text-stone-400 group-hover:text-primary" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {cards.map((card) => (
+            <Link key={card.href} href={card.href} className="group relative block aspect-[3/4] overflow-hidden">
+              <Image
+                src={card.src}
+                alt={card.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 pt-20">
+                <p className="font-serif text-2xl text-paper">{card.title}</p>
+                <p className="mt-1 text-sm text-stone-300">{card.detail}</p>
+              </div>
+            </Link>
+          ))}
+          <Link href="/perfume-gift-sets" className="group flex aspect-[3/4] flex-col justify-end bg-sign p-6 transition-colors hover:bg-[#8f1023]">
+            <p className="font-serif text-4xl leading-none text-white">Gift sets</p>
+            <p className="mt-3 text-sm text-white/80">Designer and Lattafa sets for him and her. They sell out before the holidays.</p>
+            <p className="mt-6 text-xs uppercase tracking-[0.16em] text-white">See gift sets →</p>
+          </Link>
         </div>
 
-        <div className="mt-12 grid gap-10 md:grid-cols-2">
+        <div className="mt-20 grid gap-12 border-t border-line pt-12 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <h3 className="font-semibold text-stone-950">Brands</h3>
-            <p className="mt-2 leading-7 text-stone-700">
+            <h3 className="text-xs uppercase tracking-[0.2em] text-gold">Brands we carry</h3>
+            <p className="mt-5 font-serif text-2xl leading-[1.6] text-paper/90 sm:text-[28px]">
               {brands.map((brand, i) => (
                 <span key={brand.slug}>
-                  <Link href={`/brands#${brand.slug}`} className="hover:text-primary hover:underline">{brand.name}</Link>
-                  {i < brands.length - 1 ? ", " : ""}
+                  <Link href={`/brands#${brand.slug}`} className="transition-colors hover:text-gold">{brand.name}</Link>
+                  {i < brands.length - 1 ? <span className="text-mute"> · </span> : null}
                 </span>
               ))}
-              , and more.
-            </p>
-            <p className="mt-4 leading-7 text-stone-700">
-              Don&apos;t see what you want? Call or text us. If it&apos;s not on the shelf we can usually order it.
             </p>
           </div>
-          <div>
-            <h3 className="font-semibold text-stone-950">About the store</h3>
-            <p className="mt-2 leading-7 text-stone-700">
-              Joy Perfumes has been on Weirfield Street since {siteConfig.foundingYear}. It&apos;s a family business,
-              and every bottle we sell is authentic. Tell us what you like, or who you&apos;re shopping for, and we&apos;ll
-              help you pick.
+          <div className="text-base leading-8 text-mute">
+            <h3 className="text-xs uppercase tracking-[0.2em] text-gold">About the store</h3>
+            <p className="mt-5">
+              Joy Perfumes has been on Weirfield Street since {siteConfig.foundingYear}. It&apos;s a family business, and
+              every bottle we sell is authentic.
+            </p>
+            <p className="mt-4">
+              Tell us what you like, or who you&apos;re shopping for, and we&apos;ll help you pick. If it&apos;s not on the
+              shelf, we can usually order it.
             </p>
           </div>
         </div>

@@ -53,22 +53,28 @@ export const faqs = [
 
 export function FaqSection() {
   return (
-    <section id="faq" className="border-b border-stone-200 py-14 lg:py-20">
-      <div className="mx-auto max-w-3xl px-4 md:px-6">
-        <h2 className="text-3xl font-extrabold tracking-tight text-stone-950 sm:text-4xl">Questions</h2>
-        <div className="mt-6 divide-y divide-stone-200 border-y border-stone-200">
-          {faqs.map((faq) => (
-            <details key={faq.question} className="group py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-semibold text-stone-950 [&::-webkit-details-marker]:hidden">
-                {faq.question}
-                <span aria-hidden="true" className="text-xl font-normal text-stone-400 group-open:hidden">+</span>
-                <span aria-hidden="true" className="hidden text-xl font-normal text-stone-400 group-open:inline">−</span>
-              </summary>
-              <p className="mt-2 leading-7 text-stone-700">{faq.answer}</p>
-            </details>
-          ))}
-        </div>
+    <section id="faq" className="border-t border-line py-20 lg:py-28">
+      <div className="mx-auto max-w-3xl px-5 md:px-10">
+        <h2 className="font-serif text-4xl text-paper sm:text-5xl">Questions</h2>
+        <FaqList faqs={faqs} />
       </div>
     </section>
+  )
+}
+
+export function FaqList({ faqs, headingLevel = "p" }: { faqs: readonly { question: string; answer: string }[]; headingLevel?: "p" | "h3" }) {
+  const Q = headingLevel
+  return (
+    <div className="mt-8 divide-y divide-line border-y border-line">
+      {faqs.map((faq) => (
+        <details key={faq.question} className="group py-5">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg text-paper [&::-webkit-details-marker]:hidden">
+            <Q className="font-normal">{faq.question}</Q>
+            <span aria-hidden="true" className="text-2xl font-extralight text-gold transition-transform duration-300 group-open:rotate-45">+</span>
+          </summary>
+          <p className="mt-3 max-w-2xl leading-8 text-mute">{faq.answer}</p>
+        </details>
+      ))}
+    </div>
   )
 }

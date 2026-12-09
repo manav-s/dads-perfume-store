@@ -9,18 +9,14 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="py-24">
-      <div className="mx-auto max-w-2xl px-4 text-center">
-        <h1 className="text-4xl font-extrabold tracking-tight text-stone-950">We couldn&apos;t find that page</h1>
-        <p className="mt-5 leading-7 text-stone-600">Try one of these instead:</p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="/" className="rounded-md bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground">Home</Link>
-          {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="rounded-md border border-stone-300 bg-white px-5 py-2.5 text-sm font-bold text-stone-800 hover:text-primary">
-              {link.label}
-            </Link>
-          ))}
-        </div>
+    <section className="mx-auto max-w-3xl px-5 py-28 text-center">
+      <h1 className="font-serif text-5xl text-paper">We couldn&apos;t find that page</h1>
+      <p className="mt-5 text-mute">Try one of these instead:</p>
+      <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs uppercase tracking-[0.16em]">
+        <Link href="/" className="text-gold hover:text-paper">Home</Link>
+        {navLinks.map((link) => (
+          <Link key={link.href} href={link.href} className="text-gold hover:text-paper">{link.label}</Link>
+        ))}
       </div>
     </section>
   )

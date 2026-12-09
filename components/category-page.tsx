@@ -1,24 +1,25 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ChevronRight, MapPin, MessageCircle, Phone } from "lucide-react"
+import { FaqList } from "@/components/faq-section"
 import { categories, type Category } from "@/lib/categories"
 import { brands, siteConfig, storeHours } from "@/lib/site"
 import { breadcrumbJsonLd, faqJsonLd, JsonLd, webPageJsonLd } from "@/lib/schema"
+import { btnGhost, btnGold } from "@/lib/ui"
 
 export function Breadcrumbs({ items }: { items: { name: string; path: string }[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-sm text-stone-500">
-      <ol className="flex flex-wrap items-center gap-1">
+    <nav aria-label="Breadcrumb" className="text-xs uppercase tracking-[0.16em] text-mute">
+      <ol className="flex flex-wrap items-center gap-2">
         <li>
-          <Link href="/" className="hover:text-primary">Home</Link>
+          <Link href="/" className="hover:text-paper">Home</Link>
         </li>
         {items.map((item, index) => (
-          <li key={item.path} className="flex items-center gap-1">
-            <ChevronRight className="size-3.5" aria-hidden="true" />
+          <li key={item.path} className="flex items-center gap-2">
+            <span aria-hidden="true">/</span>
             {index === items.length - 1 ? (
-              <span aria-current="page" className="text-stone-800">{item.name}</span>
+              <span aria-current="page" className="text-gold">{item.name}</span>
             ) : (
-              <Link href={item.path} className="hover:text-primary">{item.name}</Link>
+              <Link href={item.path} className="hover:text-paper">{item.name}</Link>
             )}
           </li>
         ))}
@@ -27,51 +28,43 @@ export function Breadcrumbs({ items }: { items: { name: string; path: string }[]
   )
 }
 
-export function ContactButtons({ textLabel = `Text ${siteConfig.textDisplay}` }: { textLabel?: string }) {
+export function ContactButtons() {
   return (
     <div className="flex flex-wrap gap-3">
-      <a href={siteConfig.phoneHref} className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-white hover:bg-primary/90">
-        <Phone className="size-4" />
-        Call {siteConfig.phoneDisplay}
-      </a>
-      <a href={siteConfig.textHref} className="inline-flex items-center gap-2 rounded-md border border-stone-300 px-5 py-3 text-sm font-semibold text-stone-900 hover:border-stone-500">
-        <MessageCircle className="size-4" />
-        {textLabel}
-      </a>
-      <a href={siteConfig.directionsUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-md border border-stone-300 px-5 py-3 text-sm font-semibold text-stone-900 hover:border-stone-500">
-        <MapPin className="size-4" />
-        Directions
-      </a>
+      <a href={siteConfig.phoneHref} className={btnGold}>Call {siteConfig.phoneDisplay}</a>
+      <a href={siteConfig.textHref} className={btnGhost}>Text to check stock</a>
     </div>
   )
 }
 
 export function VisitStrip() {
   return (
-    <section className="border-t border-stone-200 bg-stone-50 py-12">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 text-sm leading-6 text-stone-700 sm:grid-cols-3 md:px-6">
+    <section className="border-t border-line bg-night-2 py-14">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 text-sm leading-7 text-mute sm:grid-cols-3 md:px-10">
         <div>
-          <h2 className="font-semibold text-stone-950">Address</h2>
-          <p className="mt-1">
-            {siteConfig.address.street} ({siteConfig.crossStreet})
+          <h2 className="text-xs uppercase tracking-[0.2em] text-gold">Address</h2>
+          <p className="mt-3">
+            <span className="text-paper">{siteConfig.address.street}</span> {siteConfig.crossStreet}
             <br />
             {siteConfig.address.locality}, {siteConfig.address.region} {siteConfig.address.postalCode}
+            <br />
+            <a href={siteConfig.directionsUrl} target="_blank" rel="noreferrer" className="text-gold hover:text-paper">Directions →</a>
           </p>
         </div>
         <div>
-          <h2 className="font-semibold text-stone-950">Hours</h2>
-          <p className="mt-1">
-            Mon–Sat {storeHours[0].time}
+          <h2 className="text-xs uppercase tracking-[0.2em] text-gold">Hours</h2>
+          <p className="mt-3">
+            Mon–Sat <span className="text-paper">{storeHours[0].time}</span>
             <br />
-            Sun {storeHours[6].time}
+            Sunday <span className="text-paper">{storeHours[6].time}</span>
           </p>
         </div>
         <div>
-          <h2 className="font-semibold text-stone-950">Phone</h2>
-          <p className="mt-1">
-            Call <a href={siteConfig.phoneHref} className="font-semibold text-primary hover:underline">{siteConfig.phoneDisplay}</a>
+          <h2 className="text-xs uppercase tracking-[0.2em] text-gold">Call or text</h2>
+          <p className="mt-3">
+            Call <a href={siteConfig.phoneHref} className="text-paper hover:text-gold">{siteConfig.phoneDisplay}</a>
             <br />
-            Text <a href={siteConfig.textHref} className="font-semibold text-primary hover:underline">{siteConfig.textDisplay}</a>
+            Text <a href={siteConfig.textHref} className="text-paper hover:text-gold">{siteConfig.textDisplay}</a>
           </p>
         </div>
       </div>
@@ -95,85 +88,73 @@ export function CategoryPage({ category }: { category: Category }) {
       <JsonLd data={webPageJsonLd({ path, name: category.h1, description: category.metaDescription })} />
       <JsonLd data={faqJsonLd(category.faqs)} />
 
-      <section className="border-b border-stone-200">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 md:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-14">
-          <div>
-            <Breadcrumbs items={crumbs} />
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-stone-950 sm:text-5xl">
-              {category.h1}
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-stone-700">{category.intro}</p>
-            <div className="mt-8">
-              <ContactButtons />
-            </div>
+      <section className="grid lg:min-h-[640px] lg:grid-cols-2">
+        <div className="flex flex-col justify-center px-5 py-14 md:px-10 lg:py-20 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:pr-16">
+          <Breadcrumbs items={crumbs} />
+          <h1 className="mt-8 font-serif text-5xl leading-[1] text-paper sm:text-6xl xl:text-7xl">{category.h1}</h1>
+          <p className="mt-6 max-w-md text-lg leading-8 text-mute">{category.intro}</p>
+          <div className="mt-10">
+            <ContactButtons />
           </div>
-          <figure>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-stone-100">
-              <Image src={category.image.src} alt={category.image.alt} fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
-            </div>
-            <figcaption className="mt-2 text-xs text-stone-500">{category.image.caption}</figcaption>
-          </figure>
         </div>
+        <figure className="relative aspect-[4/5] lg:aspect-auto">
+          <Image src={category.image.src} alt={category.image.alt} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+          <figcaption className="absolute bottom-0 right-0 bg-night/80 px-4 py-2 text-xs text-mute">{category.image.caption}</figcaption>
+        </figure>
       </section>
 
-      <section className="py-12 lg:py-16">
-        <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <div className="grid gap-8 md:grid-cols-3">
+      <section className="border-t border-line py-20">
+        <div className="mx-auto max-w-7xl px-5 md:px-10">
+          <div className="grid gap-12 md:grid-cols-3">
             {category.sections.map((section) => (
-              <div key={section.heading}>
-                <h2 className="text-lg font-bold text-stone-950">{section.heading}</h2>
-                <p className="mt-2 leading-7 text-stone-700">{section.body}</p>
+              <div key={section.heading} className="border-t border-gold/40 pt-6">
+                <h2 className="font-serif text-2xl text-paper">{section.heading}</h2>
+                <p className="mt-3 leading-8 text-mute">{section.body}</p>
               </div>
             ))}
           </div>
 
           {categoryBrands.length > 1 && (
-            <p className="mt-10 leading-7 text-stone-700">
-              <span className="font-semibold text-stone-950">Brands we carry: </span>
-              {categoryBrands.map((brand, i) => (
-                <span key={brand.slug}>
-                  <Link href={`/brands#${brand.slug}`} className="hover:text-primary hover:underline">{brand.name}</Link>
-                  {i < categoryBrands.length - 1 ? ", " : "."}
-                </span>
-              ))}
-            </p>
-          )}
-
-          {category.review && (
-            <figure className="mt-12 max-w-2xl border-l-2 border-primary pl-5">
-              <blockquote className="text-lg leading-8 text-stone-800">“{category.review.text}”</blockquote>
-              <figcaption className="mt-2 text-sm text-stone-600">
-                {category.review.author}, Google review ·{" "}
-                <a href={siteConfig.reviewsUrl} target="_blank" rel="noreferrer" className="text-primary hover:underline">
-                  {siteConfig.googleRating}★ from {siteConfig.googleReviewCount} reviews
-                </a>
-              </figcaption>
-            </figure>
+            <div className="mt-20">
+              <h2 className="text-xs uppercase tracking-[0.2em] text-gold">{category.label} brands</h2>
+              <p className="mt-5 font-serif text-2xl leading-[1.6] text-paper/90">
+                {categoryBrands.map((brand, i) => (
+                  <span key={brand.slug}>
+                    <Link href={`/brands#${brand.slug}`} className="transition-colors hover:text-gold">{brand.name}</Link>
+                    {i < categoryBrands.length - 1 ? <span className="text-mute"> · </span> : null}
+                  </span>
+                ))}
+              </p>
+            </div>
           )}
         </div>
       </section>
 
-      <section className="border-t border-stone-200 py-12 lg:py-16">
-        <div className="mx-auto max-w-3xl px-4 md:px-6">
-          <h2 className="text-2xl font-extrabold tracking-tight text-stone-950">Questions</h2>
-          <div className="mt-5 divide-y divide-stone-200 border-y border-stone-200">
-            {category.faqs.map((faq) => (
-              <details key={faq.question} className="group py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-semibold text-stone-950 [&::-webkit-details-marker]:hidden">
-                  <h3>{faq.question}</h3>
-                  <span aria-hidden="true" className="text-xl font-normal text-stone-400 group-open:hidden">+</span>
-                  <span aria-hidden="true" className="hidden text-xl font-normal text-stone-400 group-open:inline">−</span>
-                </summary>
-                <p className="mt-2 leading-7 text-stone-700">{faq.answer}</p>
-              </details>
-            ))}
-          </div>
+      {category.review && (
+        <section className="border-t border-line bg-night-2 py-20">
+          <figure className="mx-auto max-w-4xl px-5 md:px-10">
+            <p className="tracking-[0.3em] text-gold">★★★★★</p>
+            <blockquote className="mt-5 font-serif text-3xl italic leading-[1.35] text-paper sm:text-4xl">“{category.review.text}”</blockquote>
+            <figcaption className="mt-6 text-xs uppercase tracking-[0.2em] text-mute">
+              {category.review.author} · Google review ·{" "}
+              <a href={siteConfig.reviewsUrl} target="_blank" rel="noreferrer" className="text-gold hover:text-paper">
+                {siteConfig.googleRating}★ from {siteConfig.googleReviewCount} reviews
+              </a>
+            </figcaption>
+          </figure>
+        </section>
+      )}
 
-          <p className="mt-10 text-sm text-stone-700">
-            <span className="font-semibold text-stone-950">Also see: </span>
+      <section className="border-t border-line py-20">
+        <div className="mx-auto max-w-3xl px-5 md:px-10">
+          <h2 className="font-serif text-4xl text-paper">Questions</h2>
+          <FaqList faqs={category.faqs} headingLevel="h3" />
+
+          <p className="mt-12 text-sm text-mute">
+            <span className="text-paper">Also see: </span>
             {related.map((item, i) => (
               <span key={item.slug}>
-                <Link href={`/${item.slug}`} className="text-primary hover:underline">{item.label}</Link>
+                <Link href={`/${item.slug}`} className="text-gold hover:text-paper">{item.label}</Link>
                 {i < related.length - 1 ? " · " : ""}
               </span>
             ))}

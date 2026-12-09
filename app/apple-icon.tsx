@@ -13,8 +13,8 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#a3162a",
-          color: "white",
+          background: "#0d0c0b",
+          color: "#c8a464",
           fontSize: 84,
           fontWeight: 700,
           

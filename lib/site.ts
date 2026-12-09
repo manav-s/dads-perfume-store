@@ -79,3 +79,19 @@ export const navLinks = [
   { href: "/lattafa-arabic-perfume", label: "Lattafa & Oud" },
   { href: "/brands", label: "Brands" },
 ] as const
+
+// Real Google reviews of the store. Add more here and they show up in the homepage carousel.
+export const reviews = [
+  {
+    author: "Carlos R.",
+    text: "Excellent selection of men's colognes. The staff is friendly and knowledgeable, the fragrances are authentic, and the prices are much better than department stores.",
+  },
+  {
+    author: "Kenon B.",
+    text: "So many options at reasonable prices. I received such kind and knowledgeable help that I purchased two colognes. Highly recommend.",
+  },
+  {
+    author: "Idamis B.",
+    text: "I used to shop here as a teen, and returning brought back so many memories. The service was patient, kind, and incredibly reasonable.",
+  },
+] as const
