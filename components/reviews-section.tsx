@@ -1,13 +1,7 @@
-import { ArrowUpRight, Quote, Star } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { GoogleReviewsMark } from "@/components/google-reviews-mark"
+import { Star } from "lucide-react"
 import { siteConfig } from "@/lib/site"
 
 const reviews = [
-  {
-    author: "Idamis B.",
-    text: "I used to shop here as a teen, and returning brought back so many memories. The service was patient, kind, and incredibly reasonable.",
-  },
   {
     author: "Carlos R.",
     text: "Excellent selection of men's colognes. The staff is friendly and knowledgeable, the fragrances are authentic, and the prices are much better than department stores.",
@@ -16,50 +10,40 @@ const reviews = [
     author: "Kenon B.",
     text: "So many options at reasonable prices. I received such kind and knowledgeable help that I purchased two colognes. Highly recommend.",
   },
+  {
+    author: "Idamis B.",
+    text: "I used to shop here as a teen, and returning brought back so many memories. The service was patient, kind, and incredibly reasonable.",
+  },
 ]
 
 export function ReviewsSection() {
   return (
-    <section id="reviews" className="bg-[#f4eee4] py-24 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 md:px-6">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">Loved by our neighbors</p>
-          <h2 className="mt-4 font-serif text-5xl font-semibold leading-none tracking-tight text-stone-950 sm:text-6xl">
-            Come for the selection. Return for the service.
-          </h2>
-          <div className="mt-6 inline-flex rounded-full border border-stone-200 bg-white px-4 py-2 text-stone-700 shadow-sm">
-            <GoogleReviewsMark />
+    <section id="reviews" className="border-b border-stone-200 bg-stone-50 py-14 lg:py-20">
+      <div className="mx-auto max-w-6xl px-4 md:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-3xl font-extrabold tracking-tight text-stone-950 sm:text-4xl">
+              {siteConfig.googleRating} stars on Google
+            </h2>
+            <p className="mt-2 text-stone-600">From {siteConfig.googleReviewCount} reviews</p>
           </div>
+          <a href={siteConfig.reviewsUrl} target="_blank" rel="noreferrer" className="text-sm font-semibold text-primary hover:underline">
+            Read the reviews on Google →
+          </a>
         </div>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+        <div className="mt-8 grid gap-8 md:grid-cols-3">
           {reviews.map((review) => (
-            <article key={review.author} className="flex min-h-80 flex-col rounded-2xl border border-stone-200 bg-white p-7 shadow-sm sm:p-8">
-              <div className="flex items-center justify-between">
-                <div className="flex gap-1 text-[#c18a2f]" aria-label="5 out of 5 stars">
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <Star key={index} className="size-4 fill-current" />
-                  ))}
-                </div>
-                <Quote className="size-8 text-primary/15" />
+            <figure key={review.author} className="border-t-2 border-stone-900 pt-4">
+              <div className="flex text-amber-500" aria-label="5 out of 5 stars">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="size-3.5 fill-current" />
+                ))}
               </div>
-              <blockquote className="mt-8 flex-1 font-serif text-2xl font-semibold leading-snug text-stone-900">
-                “{review.text}”
-              </blockquote>
-              <p className="mt-8 border-t border-stone-100 pt-5 text-xs font-bold uppercase tracking-[0.16em] text-stone-500">
-                {review.author} · Google review
-              </p>
-            </article>
+              <blockquote className="mt-3 leading-7 text-stone-800">“{review.text}”</blockquote>
+              <figcaption className="mt-3 text-sm font-semibold text-stone-950">{review.author}</figcaption>
+            </figure>
           ))}
-        </div>
-
-        <div className="mt-10 text-center">
-          <Button asChild variant="outline" size="lg" className="h-12 rounded-full border-stone-300 bg-transparent px-7 font-bold">
-            <a href={siteConfig.reviewsUrl} target="_blank" rel="noreferrer">
-              Read more Google reviews
-              <ArrowUpRight />
-            </a>
-          </Button>
         </div>
       </div>
     </section>

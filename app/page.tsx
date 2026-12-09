@@ -1,5 +1,4 @@
 import { HeroSection } from "@/components/hero-section";
-import { AboutSection } from "@/components/about-section";
 import { GallerySection } from "@/components/gallery-section";
 import { ReviewsSection } from "@/components/reviews-section";
 import { FaqSection, faqs } from "@/components/faq-section";
@@ -11,11 +10,10 @@ export default function Home() {
     <>
       <JsonLd data={faqJsonLd(faqs)} />
       <HeroSection />
-      <AboutSection />
       <GallerySection />
       <ReviewsSection />
-      <FaqSection />
       <ContactSection />
+      <FaqSection />
     </>
   );
 }

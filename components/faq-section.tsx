@@ -53,52 +53,21 @@ export const faqs = [
 
 export function FaqSection() {
   return (
-    <section id="faq" className="bg-[#f8f3eb] py-24 sm:py-28">
-      <div className="mx-auto max-w-4xl px-4 md:px-6">
-        <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
-            Good to know
-          </p>
-          <h2 className="mt-4 font-serif text-5xl font-semibold leading-none tracking-tight text-stone-950 sm:text-6xl">
-            Frequently asked questions
-          </h2>
-        </div>
-
-        <div className="mt-12 divide-y divide-stone-200 border-y border-stone-200">
+    <section id="faq" className="border-b border-stone-200 py-14 lg:py-20">
+      <div className="mx-auto max-w-3xl px-4 md:px-6">
+        <h2 className="text-3xl font-extrabold tracking-tight text-stone-950 sm:text-4xl">Questions</h2>
+        <div className="mt-6 divide-y divide-stone-200 border-y border-stone-200">
           {faqs.map((faq) => (
-            <details key={faq.question} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-left font-serif text-xl font-semibold text-stone-900 marker:hidden [&::-webkit-details-marker]:hidden">
+            <details key={faq.question} className="group py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-semibold text-stone-950 [&::-webkit-details-marker]:hidden">
                 {faq.question}
-                <span
-                  aria-hidden="true"
-                  className="relative size-5 shrink-0 text-primary transition-transform duration-300 group-open:rotate-45"
-                >
-                  <span className="absolute left-0 top-1/2 h-0.5 w-5 -translate-y-1/2 rounded bg-current" />
-                  <span className="absolute left-1/2 top-0 h-5 w-0.5 -translate-x-1/2 rounded bg-current" />
-                </span>
+                <span aria-hidden="true" className="text-xl font-normal text-stone-400 group-open:hidden">+</span>
+                <span aria-hidden="true" className="hidden text-xl font-normal text-stone-400 group-open:inline">−</span>
               </summary>
-              <p className="mt-3 max-w-3xl leading-7 text-stone-600">{faq.answer}</p>
+              <p className="mt-2 leading-7 text-stone-700">{faq.answer}</p>
             </details>
           ))}
         </div>
-
-        <p className="mt-10 text-center leading-7 text-stone-600">
-          Still have a question?{" "}
-          <a
-            href={siteConfig.phoneHref}
-            className="font-bold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
-          >
-            Call {siteConfig.phoneDisplay}
-          </a>{" "}
-          or{" "}
-          <a
-            href={siteConfig.textHref}
-            className="font-bold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
-          >
-            send us a text
-          </a>
-          .
-        </p>
       </div>
     </section>
   )

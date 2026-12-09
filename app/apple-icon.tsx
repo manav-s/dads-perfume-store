@@ -13,11 +13,11 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#6f2630",
+          background: "#a3162a",
           color: "white",
           fontSize: 84,
           fontWeight: 700,
-          fontFamily: "serif",
+          
         }}
       >
         JP

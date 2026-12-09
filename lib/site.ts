@@ -20,6 +20,9 @@ export const siteConfig = {
   },
   foundingYear: "2005",
   lastUpdated: "2026-12-08",
+  googleRating: "4.9",
+  googleReviewCount: 232,
+  crossStreet: "at Myrtle Ave",
   priceRange: "$$",
   paymentAccepted: ["Cash", "Credit Card", "Debit Card"],
   neighborhoods: [
