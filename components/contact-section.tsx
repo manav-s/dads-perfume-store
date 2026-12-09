@@ -86,7 +86,7 @@ export function ContactSection() {
               style={{ border: 0 }}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              src="https://maps.google.com/maps?q=1812+Weirfield+Street+Ridgewood+NY+11385&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=Joy+Perfumes,+18-12+Weirfield+St,+Ridgewood,+NY+11385&t=&z=15&ie=UTF8&iwloc=&output=embed"
             />
           </div>
         </div>

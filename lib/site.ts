@@ -8,7 +8,7 @@ export const siteConfig = {
   textDisplay: "(347) 552-7770",
   textHref: "sms:+13475527770",
   address: {
-    street: "1812 Weirfield Street",
+    street: "18-12 Weirfield Street",
     locality: "Ridgewood",
     region: "NY",
     postalCode: "11385",
@@ -29,9 +29,9 @@ export const siteConfig = {
     "Bedford-Stuyvesant",
   ],
   directionsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Joy+Perfumes+1812+Weirfield+Street+Ridgewood+NY+11385",
+    "https://www.google.com/maps/search/?api=1&query=Joy+Perfumes+18-12+Weirfield+St+Ridgewood+NY+11385",
   reviewsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Joy+Perfumes+1812+Weirfield+Street+Ridgewood+NY+11385",
+    "https://www.google.com/maps/search/?api=1&query=Joy+Perfumes+18-12+Weirfield+St+Ridgewood+NY+11385",
   social: {
     facebook: "https://www.facebook.com/joyperfumes",
     instagram: "https://instagram.com/joyperfumes",

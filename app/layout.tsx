@@ -17,7 +17,7 @@ const cormorant = Cormorant_Garamond({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Joy Perfumes | Authentic Fragrances in Ridgewood, Queens",
+    default: "Joy Perfumes | Perfume & Cologne Store in Ridgewood, Queens NY",
     template: "%s | Joy Perfumes",
   },
   description: siteConfig.description,
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: siteConfig.name,
-    title: "Joy Perfumes | Authentic Fragrances in Ridgewood, Queens",
+    title: "Joy Perfumes | Perfume & Cologne Store in Ridgewood, Queens NY",
     description: siteConfig.description,
   },
   twitter: {

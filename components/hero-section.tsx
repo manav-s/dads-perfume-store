@@ -69,7 +69,7 @@ export function HeroSection() {
           <div className="relative ml-auto aspect-[4/5] w-[88%] overflow-hidden rounded-[2rem] border-[10px] border-white shadow-2xl shadow-stone-900/20">
             <Image
               src="/images/storefront.jpg"
-              alt="The Joy Perfumes storefront at 1812 Weirfield Street in Ridgewood, Queens"
+              alt="The Joy Perfumes storefront at 18-12 Weirfield Street in Ridgewood, Queens"
               fill
               priority
               sizes="(max-width: 1024px) 80vw, 42vw"
