@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Joy Perfumes",
-  url: "https://www.thejoyperfumes.com",
+  url: "https://thejoyperfumes.com",
   description:
     "Shop authentic designer perfumes and colognes at exceptional prices from a family-owned fragrance store in Ridgewood, Queens.",
   phoneDisplay: "(718) 497-0077",
