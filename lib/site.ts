@@ -19,7 +19,7 @@ export const siteConfig = {
     longitude: -73.9035113,
   },
   foundingYear: "2005",
-  lastUpdated: "2026-12-08",
+  lastUpdated: "2026-12-09",
   googleRating: "4.9",
   googleReviewCount: 232,
   crossStreet: "at Myrtle Ave",

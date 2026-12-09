@@ -1,7 +1,9 @@
 import Image from "next/image"
 import Link from "next/link"
 import { FaqList } from "@/components/faq-section"
+import { FragranceList } from "@/components/fragrance-list"
 import { categories, type Category } from "@/lib/categories"
+import { type FragranceGroup, fragranceGroups, fragrancesIn, popularPath } from "@/lib/fragrances"
 import { brands, siteConfig, storeHours } from "@/lib/site"
 import { breadcrumbJsonLd, faqJsonLd, JsonLd, webPageJsonLd } from "@/lib/schema"
 import { btnGhost, btnGold } from "@/lib/ui"
@@ -81,6 +83,9 @@ export function CategoryPage({ category }: { category: Category }) {
   const related = category.related
     .map((slug) => categories.find((c) => c.slug === slug))
     .filter((c) => c !== undefined)
+  const popular = fragranceGroups.some((g) => g.group === category.slug)
+    ? fragrancesIn(category.slug as FragranceGroup)
+    : []
 
   return (
     <>
@@ -129,6 +134,25 @@ export function CategoryPage({ category }: { category: Category }) {
           )}
         </div>
       </section>
+
+      {popular.length > 0 && (
+        <section className="border-t border-line py-20">
+          <div className="mx-auto max-w-7xl px-5 md:px-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 className="font-serif text-4xl text-paper sm:text-5xl">Popular {category.label.toLowerCase()}</h2>
+              <Link href={popularPath} className="text-xs uppercase tracking-[0.16em] text-gold hover:text-paper">
+                All 50 popular perfumes &amp; colognes →
+              </Link>
+            </div>
+            <p className="mt-3 max-w-xl leading-7 text-mute">
+              Ones people ask for most. Stock changes, so text us to check before you come in.
+            </p>
+            <div className="mt-6">
+              <FragranceList items={popular} />
+            </div>
+          </div>
+        </section>
+      )}
 
       {category.review && (
         <section className="border-t border-line bg-night-2 py-20">

@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { popularPath } from "@/lib/fragrances"
 import { navLinks, siteConfig, storeHours } from "@/lib/site"
 
 export function SiteFooter() {
@@ -18,6 +19,9 @@ export function SiteFooter() {
                 <Link href={link.href} className="hover:text-paper">{link.label}</Link>
               </li>
             ))}
+            <li>
+              <Link href={popularPath} className="hover:text-paper">Popular Perfumes</Link>
+            </li>
           </ul>
         </div>
 

@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import { popularPath } from "@/lib/fragrances"
 import { brands, siteConfig } from "@/lib/site"
 import { h2Class } from "@/lib/ui"
 
@@ -31,7 +32,12 @@ export function GallerySection() {
   return (
     <section id="shop" className="border-t border-line py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-10">
-        <h2 className={h2Class}>What&apos;s on the shelves</h2>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className={h2Class}>What&apos;s on the shelves</h2>
+          <Link href={popularPath} className="text-xs uppercase tracking-[0.16em] text-gold hover:text-paper">
+            50 popular perfumes &amp; colognes →
+          </Link>
+        </div>
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((card) => (

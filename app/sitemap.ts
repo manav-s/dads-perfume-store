@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 import { categories } from "@/lib/categories"
+import { popularPath } from "@/lib/fragrances"
 import { siteConfig } from "@/lib/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    { url: `${siteConfig.url}${popularPath}`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteConfig.url}/brands`, lastModified, changeFrequency: "monthly", priority: 0.6 },
   ]
 }
